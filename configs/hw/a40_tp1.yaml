@@ -1,0 +1,47 @@
+config_id: A40
+name: a40_tp1
+description: 1x NVIDIA A40 (48GB GDDR6), single GPU, TP=1 — our personal_ma ampere partition.
+
+parallelism:
+  tensor_parallel_size: 1
+  pipeline_parallel_size: 1
+  data_parallel_size: 1
+
+accelerator:
+  vendor: NVIDIA
+  model: NVIDIA A40
+  count: 1
+  memory_gib_per_gpu: 48
+  hbm_bandwidth_gbps_per_gpu: 696        # GDDR6 (not HBM); spec ~696 GB/s
+  peak_fp16_tflops_per_gpu: 149.7        # FP16 tensor, dense
+  peak_fp32_tflops_per_gpu: 37.4
+
+interconnect:
+  topology: single_gpu
+  gpu_to_gpu_bandwidth_gbps: 0
+  gpu_to_gpu_latency_us: 0
+  collective_model: none
+
+host:
+  cpu_to_gpu_link: PCIe 4.0 x16
+  cpu_to_gpu_bandwidth_gbps: 24
+  cpu_to_gpu_latency_us: 8
+
+serving:
+  backend: vllm
+  worker_model: Qwen/Qwen2.5-7B-Instruct
+  orchestrator_model: Qwen/Qwen2.5-7B-Instruct   # we use one model for all roles
+
+measurement_overrides:
+  gpu_spec_command: nvidia-smi --query-gpu=name,memory.total --format=csv
+  cpu_to_gpu_bandwidth_command: nvbandwidth or pcie microbenchmark
+  fields_to_replace_after_measurement:
+    - accelerator.hbm_bandwidth_gbps_per_gpu
+    - accelerator.peak_fp16_tflops_per_gpu
+    - host.cpu_to_gpu_bandwidth_gbps
+    - host.cpu_to_gpu_latency_us
+
+validation_notes:
+  - Single A40, TP=1, no CPU offload — no collective costs.
+  - A40 uses GDDR6, not HBM; bandwidth (~696 GB/s) is far below HBM cards (A100 ~1.6TB/s).
+  - Spec TFLOPs are placeholders; replace with measured values where possible.

@@ -1,0 +1,53 @@
+{
+  "workflow": "hotpotqa",
+  "hardware_config_id": "A40",
+  "oracle_backend": "genz_live",
+  "per_role": {
+    "plan": {
+      "llm_calls": 1.0,
+      "base_call_ms": 40.4471167168398,
+      "llm_pred_ms": 40.4471167168398,
+      "tool_ms": 0.0,
+      "role_pred_ms": 40.4471167168398,
+      "meas_wall_ms": 2269.4
+    },
+    "searcher": {
+      "llm_calls": 3.23,
+      "base_call_ms": 155.84906414571077,
+      "llm_pred_ms": 503.39247719064576,
+      "tool_ms": 477.8,
+      "role_pred_ms": 981.1924771906458,
+      "meas_wall_ms": 6380.9
+    },
+    "reader": {
+      "llm_calls": 3.7,
+      "base_call_ms": 155.84598835877674,
+      "llm_pred_ms": 576.630156927474,
+      "tool_ms": 1.2,
+      "role_pred_ms": 577.830156927474,
+      "meas_wall_ms": 6816.3
+    },
+    "hop_chainer": {
+      "llm_calls": 3.59,
+      "base_call_ms": 301.810573372672,
+      "llm_pred_ms": 1083.4999584078926,
+      "tool_ms": 409.6,
+      "role_pred_ms": 1493.0999584078927,
+      "meas_wall_ms": 7867.6
+    },
+    "synthesize": {
+      "llm_calls": 1.0,
+      "base_call_ms": 112.73289629027377,
+      "llm_pred_ms": 112.73289629027377,
+      "tool_ms": 0.0,
+      "role_pred_ms": 112.73289629027377,
+      "meas_wall_ms": 176.5
+    }
+  },
+  "jct_ms": {
+    "predicted_serial": 3205.302605533126,
+    "measured_serial": 23510.7,
+    "predicted_critical_path": 1646.2799714150065,
+    "measured_critical_path": 10313.5
+  }
+}

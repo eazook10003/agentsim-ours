@@ -1,0 +1,19 @@
+{
+  "triple": {
+    "workflow": "hotpotqa",
+    "hardware_config_id": "A40",
+    "role": "reader",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "hardware_config_name": "a40_tp1",
+    "tensor_parallel_size": 1
+  },
+  "input_tokens_mean": 1300,
+  "output_tokens_mean": 88.7,
+  "llm_calls_mean": 3.7,
+  "tool_calls_mean": 2.7,
+  "source": "live",
+  "wall_ms_mean": 6816.3,
+  "llm_ms_mean": 6814.8,
+  "tool_ms_mean": 1.2,
+  "_note": "input_tokens placeholder(per-call); output est chars/4; wall/llm/tool/calls measured."
+}

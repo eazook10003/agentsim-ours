@@ -1,0 +1,4 @@
+{
+  "_note": "Empty factors => all correction factors default to 1.0 (raw oracle estimate, no calibration). Replace with A40-fitted factors later for accuracy.",
+  "factors": []
+}
